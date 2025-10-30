@@ -1,0 +1,21 @@
+int lengthOfLongestSubstring(char * s){
+    int lastIndex[128]; // only ASCII characters are needed for LeetCode input
+    for (int i = 0; i < 128; i++)
+        lastIndex[i] = -1;
+    
+    int maxLen = 0;
+    int start = 0; // start index of current substring
+    
+    for (int i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+        if (lastIndex[(int)c] >= start) {
+            start = lastIndex[(int)c] + 1;
+        }
+        lastIndex[(int)c] = i;
+        int currLen = i - start + 1;
+        if (currLen > maxLen)
+            maxLen = currLen;
+    }
+    
+    return maxLen;
+}
